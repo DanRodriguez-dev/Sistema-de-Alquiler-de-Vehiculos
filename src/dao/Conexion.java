@@ -4,14 +4,14 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
+import io.github.cdimascio.dotenv.Dotenv;
+import io.github.cdimascio.dotenv.DotenvException;
+
 public class Conexion {
-	private static final String URL = "jdbc:sqlserver://localhost:1433;"
-			+ "databaseName=AlquilerVehiculos;"
-			+ "encrypt=true;"
-			+ "trustServerCertificate=true;"
-			+ "loginTimeout=30";
-	private static final String USUARIO = "sa";
-	private static final String CONTRA = "12345";
+	
+	private final String URL;
+	private final String USUARIO;
+	private final String CONTRA;
 	
 	private static Conexion instancia;
 	private Connection conexion;
@@ -22,6 +22,17 @@ public class Conexion {
         } catch (ClassNotFoundException e) {
             throw new SQLException("No se encontró el driver JDBC de SQL Server.", e);
         }
+		Dotenv env;
+		try {
+			env = Dotenv.load();
+		}catch(DotenvException e) {
+			throw new SQLException("No se encontro el archivo .env");
+		}
+		
+		URL = env.get("DB_URL");
+		USUARIO = env.get("DB_USER");
+		CONTRA = env.get("DB_PASSWORD");
+		
 		this.conexion = DriverManager.getConnection(URL, USUARIO, CONTRA);
 	}
 	public static synchronized Conexion getInstancia() throws SQLException {

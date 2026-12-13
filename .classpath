@@ -14,5 +14,6 @@
 	<classpathentry kind="lib" path="Dependencias/flatlaf-3.8.jar"/>
 	<classpathentry kind="lib" path="Dependencias/flatlaf-intellij-themes-3.8.jar"/>
 	<classpathentry kind="lib" path="Dependencias/LGoodDatePicker-11.2.1.jar"/>
+	<classpathentry kind="lib" path="Dependencias/dotenv-java-3.0.2.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
