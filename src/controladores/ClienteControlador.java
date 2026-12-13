@@ -82,6 +82,7 @@ public class ClienteControlador {
 		if(!(res = obtener(cedula)).fueOperacionExitosa()) return ResultadoOperacion.error(res.getMensajeOperacion());
 		Cliente cliente = res.getDatoGenerado();
 		if(cliente.getEstadoCliente() == EstadoClienteEnum.INACTIVO) return ResultadoOperacion.error("Cliente ya se encuentra inactivo");
+		if(clienteTieneAlquileres(cedula, true)) return ResultadoOperacion.error("No se puede deshabilitar un cliente con alquileres activos");
 		return clienteDAO.deshabilitar(cedula);
 	}
 	
